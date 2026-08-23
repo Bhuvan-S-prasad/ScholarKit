@@ -84,6 +84,28 @@ ScholarKit exposes its complete research engine as 18 standardized **MCP Tools**
 
 ---
 
+## 🧠 Agent Skill (`skills/scholarkit-skill`)
+
+ScholarKit includes a complete **Agent Skill** based on the open standard for AI coding assistants. It provides cognitive recipes, multi-step orchestration workflows, and human-in-the-loop policies:
+
+### Skill Structure:
+```text
+skills/scholarkit-skill/
+├── SKILL.md                          # Primary runbook with YAML frontmatter
+└── references/
+    ├── tool-chaining.md             # End-to-end multi-step orchestration recipes
+    ├── confidence-guidelines.md     # Extraction confidence (< 0.75) escalation rules
+    └── workflow-state-machine.md    # Editorial review state machine transitions
+```
+
+### Core Playbooks:
+- **Playbook A (Paper Ingestion & Extraction)**: Ingest $\rightarrow$ Extract $\rightarrow$ Confidence evaluation ($< 0.75$ triggers user review note).
+- **Playbook B (Comparative Gap Analysis)**: 2+ papers $\rightarrow$ Thematic matrix $\rightarrow$ Shared limitations $\rightarrow$ Open research questions.
+- **Playbook C (Autonomous Literature Review)**: Project setup $\rightarrow$ arXiv Atom search $\rightarrow$ 4-tier relevance ranking $\rightarrow$ markdown review draft $\rightarrow$ Briefing bridge.
+- **Playbook D (Editorial Briefing Delivery)**: Draft issue $\rightarrow$ Editorial sign-off $\rightarrow$ Schedule $\rightarrow$ Telegram chunk preview $\rightarrow$ Rate-paced send.
+
+---
+
 ## ⚙️ Connecting to MCP Clients
 
 ### 1. Local Stdio Setup
@@ -289,6 +311,8 @@ scholarkit/
 │           └── scheduler.ts     # Background queue polling worker
 ├── skills/
 │   └── scholarkit-skill/        # Agent skill instructions & tool usage patterns
+│       ├── SKILL.md             # Primary runbook with YAML frontmatter
+│       └── references/          # Deep-dive recipes and state machines
 ├── docker-compose.yml           # Disposable local Postgres (shadow DB & testing)
 ├── mcp.json                     # Workspace MCP configuration
 └── tsconfig.json
@@ -396,6 +420,7 @@ bun run packages/local-mcp/test/test-client.ts
 | Layer | Technology | Purpose |
 | :--- | :--- | :--- |
 | **Protocol** | **[Model Context Protocol (MCP)](https://modelcontextprotocol.io)** | Native tool abstraction for local and remote AI agents |
+| **Agent Skills** | **[Agent Skills Standard](https://github.com/anthropics)** | Modular runbooks with progressive disclosure |
 | **HTTP Transport** | **[Hono](https://hono.dev)** | Lightweight streamable web framework for SSE and webhooks |
 | **Runtime** | **[Bun](https://bun.sh)** | Fast package manager, TypeScript runtime, and test runner |
 | **Validation** | **[Zod](https://zod.dev)** | Strict runtime schemas and validated LLM JSON contracts |
