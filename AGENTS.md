@@ -216,8 +216,10 @@ Build multi-client remote MCP deployment:
 - [x] Background polling worker / scheduler for scheduled sends (using core `evaluateScheduledQueue`).
 - [x] `apps/remote-mcp/Dockerfile` multi-stage build for container deployment.
 
-### Phase 4: Agent Skill (`skills/scholarkit-skill`)
-- [ ] Write `SKILL.md` documenting tool usage patterns, confidence threshold handling, and workflow state machines for coding agents.
+### Phase 4: Agent Skill (`skills/scholarkit-skill`) (Completed)
+- [x] Write `SKILL.md` documenting tool usage patterns, confidence threshold handling, and workflow state machines for coding agents.
+- [x] Create reference documentation (`references/tool-chaining.md`, `references/confidence-guidelines.md`, `references/workflow-state-machine.md`).
+- [x] Sync workspace skill to `.agents/skills/scholarkit-skill/` for Antigravity IDE auto-discovery.
 
 ---
 
