@@ -53,40 +53,44 @@ Built on the **Model Context Protocol (MCP)** with a **Shared-Core Monorepo Arch
 ScholarKit exposes its complete research engine as 18 standardized **MCP Tools** over stdio:
 
 ### 📄 Pillar 1: Research Paper Operations
-| MCP Tool | Description | Input Parameters |
-| :--- | :--- | :--- |
-| `ingest_paper` | Ingests research paper metadata from arXiv ID (e.g. `2312.12456`) or URL into Neon DB. | `arxivIdOrUrl: string` |
-| `extract_paper` | Extracts structured methodology, key findings, contributions, and limitations with confidence scoring. | `paperId: string`, `useStub?: boolean`, `model?: string` |
-| `analyze_papers` | Conducts cross-paper comparative matrix analysis, common limitations, and identifies research gaps. | `paperIds: string[]`, `model?: string` |
-| `list_papers` | Lists ingested papers with filtering by status and search query. | `status?: enum`, `search?: string`, `limit?: number` |
-| `get_paper` | Retrieves full paper metadata, abstract, and structured extraction record. | `paperIdOrSourceId: string` |
+
+| MCP Tool         | Description                                                                                            | Input Parameters                                         |
+| :--------------- | :----------------------------------------------------------------------------------------------------- | :------------------------------------------------------- |
+| `ingest_paper`   | Ingests research paper metadata from arXiv ID (e.g. `2312.12456`) or URL into Neon DB.                 | `arxivIdOrUrl: string`                                   |
+| `extract_paper`  | Extracts structured methodology, key findings, contributions, and limitations with confidence scoring. | `paperId: string`, `useStub?: boolean`, `model?: string` |
+| `analyze_papers` | Conducts cross-paper comparative matrix analysis, common limitations, and identifies research gaps.    | `paperIds: string[]`, `model?: string`                   |
+| `list_papers`    | Lists ingested papers with filtering by status and search query.                                       | `status?: enum`, `search?: string`, `limit?: number`     |
+| `get_paper`      | Retrieves full paper metadata, abstract, and structured extraction record.                             | `paperIdOrSourceId: string`                              |
 
 ### 📚 Pillar 2: Literature Review Operations
-| MCP Tool | Description | Input Parameters |
-| :--- | :--- | :--- |
-| `create_review_project` | Initializes a literature review project with research query, inclusion & exclusion criteria. | `title: string`, `query: string`, `description?: string`, `inclusionCriteria?: string[]`, `exclusionCriteria?: string[]` |
-| `search_arxiv_papers` | Queries arXiv Atom API, deduplicates against Neon DB, and auto-ingests candidate papers. | `query: string`, `maxResults?: number`, `projectId?: string`, `model?: string` |
-| `rank_papers` | Classifies and ranks candidate papers into 4 tiers (`highly_relevant`, `relevant`, `background`, `irrelevant`). | `projectId: string`, `paperIds?: string[]`, `model?: string` |
-| `draft_literature_review` | Synthesizes a structured markdown literature review draft (executive summary, citations, gaps). | `projectId: string`, `model?: string` |
-| `bridge_review_to_briefing` | Converts a literature review directly into a structured Research Briefing issue draft. | `projectId: string`, `model?: string` |
-| `list_review_projects` | Lists literature review projects and entry counts. | `status?: enum` |
+
+| MCP Tool                    | Description                                                                                                     | Input Parameters                                                                                                         |
+| :-------------------------- | :-------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
+| `create_review_project`     | Initializes a literature review project with research query, inclusion & exclusion criteria.                    | `title: string`, `query: string`, `description?: string`, `inclusionCriteria?: string[]`, `exclusionCriteria?: string[]` |
+| `search_arxiv_papers`       | Queries arXiv Atom API, deduplicates against Neon DB, and auto-ingests candidate papers.                        | `query: string`, `maxResults?: number`, `projectId?: string`, `model?: string`                                           |
+| `rank_papers`               | Classifies and ranks candidate papers into 4 tiers (`highly_relevant`, `relevant`, `background`, `irrelevant`). | `projectId: string`, `paperIds?: string[]`, `model?: string`                                                             |
+| `draft_literature_review`   | Synthesizes a structured markdown literature review draft (executive summary, citations, gaps).                 | `projectId: string`, `model?: string`                                                                                    |
+| `bridge_review_to_briefing` | Converts a literature review directly into a structured Research Briefing issue draft.                          | `projectId: string`, `model?: string`                                                                                    |
+| `list_review_projects`      | Lists literature review projects and entry counts.                                                              | `status?: enum`                                                                                                          |
 
 ### 📰 Pillar 3: Research Briefing & Telegram Delivery Operations
-| MCP Tool | Description | Input Parameters |
-| :--- | :--- | :--- |
-| `draft_briefing` | Assembles a structured research briefing issue draft from recent papers or custom sections. | `title: string`, `paperIds?: string[]`, `target?: enum` |
-| `transition_briefing_status` | Advances the 7-stage editorial review state machine (`submit_for_review`, `approve`, `request_changes`, `schedule`, `start_sending`, etc.). | `briefingId: string`, `action: enum` |
-| `schedule_briefing` | Schedules an approved research briefing for future delivery (`now`, `+1h`, `+30m`, ISO timestamp). | `briefingId: string`, `time?: string` |
-| `dispatch_scheduled_briefings` | Evaluates queue and dispatches all due scheduled briefings to Telegram with 1s rate pacing. | `chatIdOverride?: string` |
-| `send_briefing` | Immediately publishes and dispatches a briefing to Telegram with 4096-char chunking. | `briefingId: string`, `chatId?: string` |
-| `preview_briefing_telegram` | Previews rendered Telegram HTML and 4096-character chunk boundaries. | `briefingId: string` |
-| `list_briefings` | Lists research briefings filtered by editorial review status. | `status?: enum` |
+
+| MCP Tool                       | Description                                                                                                                                 | Input Parameters                                        |
+| :----------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------ |
+| `draft_briefing`               | Assembles a structured research briefing issue draft from recent papers or custom sections.                                                 | `title: string`, `paperIds?: string[]`, `target?: enum` |
+| `transition_briefing_status`   | Advances the 7-stage editorial review state machine (`submit_for_review`, `approve`, `request_changes`, `schedule`, `start_sending`, etc.). | `briefingId: string`, `action: enum`                    |
+| `schedule_briefing`            | Schedules an approved research briefing for future delivery (`now`, `+1h`, `+30m`, ISO timestamp).                                          | `briefingId: string`, `time?: string`                   |
+| `dispatch_scheduled_briefings` | Evaluates queue and dispatches all due scheduled briefings to Telegram with 1s rate pacing.                                                 | `chatIdOverride?: string`                               |
+| `send_briefing`                | Immediately publishes and dispatches a briefing to Telegram with 4096-char chunking.                                                        | `briefingId: string`, `chatId?: string`                 |
+| `preview_briefing_telegram`    | Previews rendered Telegram HTML and 4096-character chunk boundaries.                                                                        | `briefingId: string`                                    |
+| `list_briefings`               | Lists research briefings filtered by editorial review status.                                                                               | `status?: enum`                                         |
 
 ---
 
 ## ⚙️ Connecting to MCP Clients
 
 ### 1. Antigravity IDE Setup
+
 Antigravity automatically discovers ScholarKit via `.agents/mcp_config.json` in the workspace root, or you can register it globally in `~/.gemini/config/mcp_config.json`:
 
 ```json
@@ -108,6 +112,7 @@ Antigravity automatically discovers ScholarKit via `.agents/mcp_config.json` in 
 ```
 
 ### 2. Claude Desktop Setup
+
 Add ScholarKit to `%APPDATA%\Claude\claude_desktop_config.json`:
 
 ```json
@@ -127,6 +132,7 @@ Add ScholarKit to `%APPDATA%\Claude\claude_desktop_config.json`:
 ```
 
 ### 3. Cursor / Roo Code / Windsurf (`mcp.json`)
+
 Add to your project root `mcp.json`:
 
 ```json
@@ -152,24 +158,25 @@ bun run dev:cli tui
 ```
 
 ```text
- ┌─────────────────────────────────────────────────────────────────────────────────────┐ 
- │ ScholarKit │ Research Briefings      Model: gpt-4o-mini                  │ DB: Neon │ 
- └─────────────────────────────────────────────────────────────────────────────────────┘ 
-                                                       
+ ┌─────────────────────────────────────────────────────────────────────────────────────┐
+ │ ScholarKit │ Research Briefings      Model: gpt-4o-mini                  │ DB: Neon │
+ └─────────────────────────────────────────────────────────────────────────────────────┘
+
   1. Papers  │   2. Reviews  │  [3. Briefings (Active)]
 
- ┌───────────────────┐ ┌───────────────────────────────────────────────────────────────┐ 
- │ Briefings (1)     │ │ Briefing Details & Workflow                                   │ 
- │                   │ │                                                               │ 
- │ ▶ #1 AI Systems   │ │ #1 AI Systems Research Briefing                       [DRAFT] │ 
- │                   │ │ Target: telegram_channel │ Updated: 2026-08-18                │ 
- │ 1–1 of 1   P.1/1  │ │                                                               │ 
- │                   │ │ Review Workflow Stepper:                                      │ 
- │                   │ │ [● DRAFT] ──▶ [○ IN_REVIEW] ──▶ [○ APPROVED] ──▶              │ 
- │                   │ │ [○ SCHEDULED] ──▶ [○ SENDING] ──▶ [○ SENT]                    │ 
+ ┌───────────────────┐ ┌───────────────────────────────────────────────────────────────┐
+ │ Briefings (1)     │ │ Briefing Details & Workflow                                   │
+ │                   │ │                                                               │
+ │ ▶ #1 AI Systems   │ │ #1 AI Systems Research Briefing                       [DRAFT] │
+ │                   │ │ Target: telegram_channel │ Updated: 2026-08-18                │
+ │ 1–1 of 1   P.1/1  │ │                                                               │
+ │                   │ │ Review Workflow Stepper:                                      │
+ │                   │ │ [● DRAFT] ──▶ [○ IN_REVIEW] ──▶ [○ APPROVED] ──▶              │
+ │                   │ │ [○ SCHEDULED] ──▶ [○ SENDING] ──▶ [○ SENT]                    │
 ```
 
 ### Keyboard Navigation:
+
 - `1` / `2` / `3`: Switch views between **Papers**, **Reviews**, and **Briefings**.
 - `Tab`: Switch focus between Master List and Detail View.
 - `i` / `e`: Ingest paper from arXiv / Run LLM extraction.
@@ -181,18 +188,21 @@ bun run dev:cli tui
 ## 🏛️ The Three Functional Pillars
 
 ### 1. Research Paper Analyst
+
 - Direct **arXiv ingestion** with live Atom XML parsing and duplicate prevention.
 - Structured **methodology, dataset, key findings, and limitation** extraction.
 - **Confidence Evaluation**: Flags extractions below 75% confidence for human review.
 - Cross-paper **comparative synthesis** identifying shared tradeoffs and research gaps.
 
 ### 2. Literature Review Manager
+
 - Research project tracking with **scoped inclusion and exclusion criteria**.
 - Automated **4-tier relevance classification** (`highly_relevant`, `relevant`, `background`, `irrelevant`) with LLM reasoning.
 - Synthesizes comprehensive markdown literature reviews with structured executive summaries, thematic sections, citations, and identified gaps.
 - **Bridge to Briefing**: Direct 1-click transformation into a publishable briefing issue.
 
 ### 3. Research Briefing Operator & Telegram Delivery
+
 - Assembles multi-section research digests with deep-dive spotlights and roundups.
 - **7-Stage Review State Machine**:
   ```text
@@ -232,11 +242,13 @@ scholarkit/
 ## 🚀 Quick Start
 
 ### 1. Prerequisites
+
 - **[Bun](https://bun.sh/)** (`>= 1.1.0`)
 - **[Neon PostgreSQL](https://neon.tech/)** database
 - **[OpenRouter API Key](https://openrouter.ai/)**
 
 ### 2. Clone & Setup
+
 ```bash
 git clone https://github.com/Bhuvan-S-prasad/ScholarKit.git
 cd ScholarKit
@@ -244,6 +256,7 @@ bun install
 ```
 
 ### 3. Configure `.env`
+
 ```bash
 cp .env.example .env
 ```
@@ -263,6 +276,7 @@ TELEGRAM_CHAT_ID="@your_channel"
 ```
 
 ### 4. Apply Database Schema
+
 ```bash
 bun run --filter @scholarkit/db db:push
 ```
@@ -318,13 +332,13 @@ bun run packages/local-mcp/test/test-client.ts
 
 ## 🛠️ Technology Stack
 
-| Layer | Technology | Purpose |
-| :--- | :--- | :--- |
-| **Protocol** | **[Model Context Protocol (MCP)](https://modelcontextprotocol.io)** | Native tool abstraction for AI coding agents |
-| **Runtime** | **[Bun](https://bun.sh)** | Fast package manager, TypeScript runtime, and test runner |
-| **Validation** | **[Zod](https://zod.dev)** | Strict runtime schemas and validated LLM JSON contracts |
-| **Database** | **[Neon Postgres](https://neon.tech)** | Serverless cloud PostgreSQL with connection pooling |
-| **ORM** | **[Prisma](https://prisma.io)** | Type-safe schema migrations and relational queries |
-| **LLM Gateway** | **[OpenRouter](https://openrouter.ai)** | Unified API for Claude, GPT, Llama, Gemini, and reasoning models |
-| **Terminal UI** | **[Ink](https://github.com/vadimdemedes/ink)** | React-based reactive interactive terminal dashboard |
-| **Delivery** | **[Telegram Bot API](https://core.telegram.org/bots/api)** | HTML digest publishing with chunking and rate pacing |
+| Layer           | Technology                                                          | Purpose                                                          |
+| :-------------- | :------------------------------------------------------------------ | :--------------------------------------------------------------- |
+| **Protocol**    | **[Model Context Protocol (MCP)](https://modelcontextprotocol.io)** | Native tool abstraction for AI coding agents                     |
+| **Runtime**     | **[Bun](https://bun.sh)**                                           | Fast package manager, TypeScript runtime, and test runner        |
+| **Validation**  | **[Zod](https://zod.dev)**                                          | Strict runtime schemas and validated LLM JSON contracts          |
+| **Database**    | **[Neon Postgres](https://neon.tech)**                              | Serverless cloud PostgreSQL with connection pooling              |
+| **ORM**         | **[Prisma](https://prisma.io)**                                     | Type-safe schema migrations and relational queries               |
+| **LLM Gateway** | **[OpenRouter](https://openrouter.ai)**                             | Unified API for Claude, GPT, Llama, Gemini, and reasoning models |
+| **Terminal UI** | **[Ink](https://github.com/vadimdemedes/ink)**                      | React-based reactive interactive terminal dashboard              |
+| **Delivery**    | **[Telegram Bot API](https://core.telegram.org/bots/api)**          | HTML digest publishing with chunking and rate pacing             |
