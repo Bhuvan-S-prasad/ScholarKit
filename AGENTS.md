@@ -208,13 +208,13 @@ Expose all validated core domain operations as agent tools over stdio:
 - [x] Register Briefing & Workflow Tools (`draft_briefing`, `transition_briefing_status`, `schedule_briefing`, `dispatch_scheduled_briefings`, `send_briefing`, `preview_briefing_telegram`, `list_briefings`).
 - [x] Connect and test with local IDE / Claude Desktop / Antigravity via `mcp.json`.
 
-### Phase 3: Remote MCP Server (`apps/remote-mcp`)
+### Phase 3: Remote MCP Server (`apps/remote-mcp`) (Completed)
 Build multi-client remote MCP deployment:
-- [ ] Hono app with streamable HTTP transport for remote MCP clients.
-- [ ] Clerk authentication middleware for MCP client access control.
-- [ ] Telegram Webhooks for subscriber `/start` & `/stop` management.
-- [ ] Background polling worker / scheduler for scheduled sends (using core `evaluateScheduledQueue`).
-- [ ] `apps/remote-mcp/Dockerfile` multi-stage build for container deployment.
+- [x] Hono app with streamable HTTP / SSE transport for remote MCP clients.
+- [x] API Key / Clerk authentication middleware for MCP client access control.
+- [x] Telegram Webhooks for subscriber `/start` & `/stop` management.
+- [x] Background polling worker / scheduler for scheduled sends (using core `evaluateScheduledQueue`).
+- [x] `apps/remote-mcp/Dockerfile` multi-stage build for container deployment.
 
 ### Phase 4: Agent Skill (`skills/scholarkit-skill`)
 - [ ] Write `SKILL.md` documenting tool usage patterns, confidence threshold handling, and workflow state machines for coding agents.
