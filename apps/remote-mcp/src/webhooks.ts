@@ -27,8 +27,13 @@ interface TelegramUpdate {
 }
 
 async function sendTelegramReply(botToken: string, chatId: number | string, text: string) {
+  if (process.env.NODE_ENV === "test" || !botToken || botToken.includes("123456789")) {
+    return;
+  }
   try {
     const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2000);
     await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -37,7 +42,8 @@ async function sendTelegramReply(botToken: string, chatId: number | string, text
         text,
         parse_mode: "HTML",
       }),
-    });
+      signal: controller.signal,
+    }).finally(() => clearTimeout(timeout));
   } catch (err) {
     console.error("[telegram-webhook:reply-error]", (err as Error).message);
   }
